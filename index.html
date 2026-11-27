@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';</script>
     <link rel="stylesheet" href="./styles.css?v=passport-3d">
-    <link rel="stylesheet" href="./passport.css?v=passport-3d">
+    <link rel="stylesheet" href="./passport.css?v=passport-pages">
     <script type="module" src="./app.js"></script>
   </head>
   <body>
@@ -50,15 +50,10 @@
         <section id="passport-view" aria-labelledby="passport-title" hidden>
           <div class="passport-heading"><h2 id="passport-title">Your skill passport</h2></div>
           <div id="passport-experience" class="passport-experience">
-            <div class="passport-scene" id="passport-scene" aria-label="Animated skill passport">
+            <div class="passport-scene" id="passport-scene" role="region" aria-label="Skill passport. Use the page corners or left and right arrow keys to turn pages." tabindex="0">
               <div class="passport-book" id="passport-book">
                 <div class="passport-back-cover" aria-hidden="true"></div>
-                <section class="passport-paper passport-stamp-page" id="passport-stamp-page" aria-label="Collected achievement stamps" inert>
-                  <div class="paper-topline"><span>ACHIEVEMENT STAMPS</span><span id="passport-page-number">01</span></div>
-                  <div class="passport-page-heading"><h3>Your stamps</h3><p id="passport-stamp-subtitle">One stamp for each completed challenge.</p></div>
-                  <div class="passport-stamps" id="passport-stamps"></div>
-                  <div class="paper-bottomline"><span>PERSONAL RECORD</span><span class="paper-brand" aria-hidden="true"><span class="brand-symbol"></span></span></div>
-                </section>
+                <section class="passport-paper passport-right-page passport-stamp-page" id="passport-stamp-page" aria-label="Collected achievement stamps" inert></section>
                 <div class="passport-cover" id="passport-cover">
                   <div class="passport-cover-front" id="passport-cover-front" aria-hidden="true">
                     <div class="cover-stitch"></div><div class="cover-brand">BETTER THAN AVERAGE</div>
@@ -66,19 +61,18 @@
                     <div class="cover-title">PASSPORT</div><div class="cover-subtitle">SKILLS &amp; ACHIEVEMENTS</div>
                     <div class="cover-bottom"><span>PERSONAL RECORD</span><svg width="27" height="18" viewBox="0 0 27 18" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="25" height="16" rx="2"/><circle cx="13.5" cy="9" r="5"/><path d="M1 9h7.5m10 0H26"/></svg></div>
                   </div>
-                  <div class="passport-cover-inside">
-                    <section class="passport-paper passport-identity" id="passport-identity" aria-label="Your passport summary" inert>
-                      <div class="paper-topline"><span>BETTER THAN AVERAGE</span></div>
-                      <div class="identity-emblem" aria-hidden="true"><span class="brand-symbol"></span></div>
-                      <h3>Skill<br>passport</h3><p class="identity-description">Your completed challenges,<br>with results and dates.</p>
-                      <div class="identity-totals"><div><strong id="passport-total-stamps">00</strong><span>STAMPS COLLECTED</span></div><div><strong id="passport-total-categories">00</strong><span>CATEGORIES</span></div></div>
-                      <div class="passport-machine" aria-hidden="true">P&lt;BTA&lt;&lt;SKILL&lt;PASSPORT&lt;&lt;&lt;&lt;&lt;&lt;<br>CHALLENGES&lt;&lt;SKILLS&lt;&lt;ACHIEVEMENTS</div>
-                    </section>
-                  </div>
+                  <div class="passport-cover-inside" aria-hidden="true"></div>
                 </div>
+                <section class="passport-paper passport-left-page passport-identity" id="passport-identity" aria-label="Your passport summary" inert>
+                  <div class="paper-topline"><span>BETTER THAN AVERAGE</span></div>
+                  <div class="identity-emblem" aria-hidden="true"><span class="brand-symbol"></span></div>
+                  <h3>Skill<br>passport</h3><p class="identity-description">Your completed challenges,<br>with results and dates.</p>
+                  <div class="identity-totals"><div><strong data-passport-total="stamps">00</strong><span>STAMPS COLLECTED</span></div><div><strong data-passport-total="categories">00</strong><span>CATEGORIES</span></div></div>
+                  <div class="passport-machine" aria-hidden="true">P&lt;BTA&lt;&lt;SKILL&lt;PASSPORT&lt;&lt;&lt;&lt;&lt;&lt;<br>CHALLENGES&lt;&lt;SKILLS&lt;&lt;ACHIEVEMENTS</div>
+                </section>
               </div>
             </div>
-            <div class="passport-pagination" id="passport-pagination" hidden><button class="icon-button" type="button" data-passport-page="previous" aria-label="Previous stamp page"><span data-icon="chevron"></span></button><span id="passport-page-status" aria-live="polite"></span><button class="icon-button" type="button" data-passport-page="next" aria-label="Next stamp page"><span data-icon="chevron"></span></button></div>
+            <p class="sr-only" id="passport-page-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
           <section class="passport-totals" aria-label="Your progress"><div class="stat"><span id="benchmark-count">0</span><span>above average <button type="button" class="tiny-info" aria-label="About comparisons" data-action="about">i</button></span></div><div class="stat"><span id="personal-count">0</span><span>personal wins</span></div><div class="stat"><span id="goal-count">0</span><span>goals</span></div></section>
           <div class="passport-collection-heading"><h3>Your challenges</h3></div>

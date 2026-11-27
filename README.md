@@ -40,7 +40,7 @@ Sourced wins and personal wins remain separate. Repeat successes count once per 
 
 Google Fonts supplies DM Sans and Space Grotesk, with system font fallbacks. No application data is sent to a server.
 
-The passport uses CSS 3D surfaces and a locally bundled Anime.js 4.5.0 WAAPI module (10.2 KB before compression), loaded only when needed. Its opening and stamp reveals animate full transforms and opacity, with no continuous render loop. Once the opening finishes, the pages use flat layout without transformed ancestors to keep text sharp; only the decorative stamp borders stay tilted. Reduced-motion preferences show the open passport immediately. On phones the stamp page stays at reading size, with the left page extending offscreen; the full spread keeps the same size and position when the animation ends. Wider screens show both pages. The dependency source and MIT license are in `assets/vendor/`.
+The passport uses CSS 3D surfaces and the browser’s Web Animations API, with no animation dependency or continuous render loop. At widths of 760px and below it opens to the summary and shows one readable page at a time. Wider screens show two-page spreads. Paper corner buttons and left/right arrow keys turn the pages, with a brief animated cue on the first page and blank paper after the collection. Only the opening cover and temporary turning sheet use 3D; resting pages use flat HTML for sharp text. Reduced-motion preferences show each page immediately. Resizing, leaving the passport, or changing motion preferences cancels temporary animation layers safely.
 
 ## GitHub Pages
 
