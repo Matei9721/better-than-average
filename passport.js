@@ -31,7 +31,6 @@ export function createPassport({icon, escape, resultLabel, categoryName, formatD
     busy=false;
     scene.classList.remove('is-animating','is-turning');
     scene.removeAttribute('aria-busy');
-    cover.querySelector('.passport-cover-inside').replaceChildren();
   }
   function accessible(open) {
     left.inert=!open;
@@ -85,6 +84,9 @@ export function createPassport({icon, escape, resultLabel, categoryName, formatD
   function paint() {
     const total=passportPageCount(items.length);
     position=passportPageStart(position,compact.matches,total);
+    // The desktop summary is the actual inside cover throughout the opening
+    // and at rest. Phones keep the same page underneath the opening cover.
+    (compact.matches?book:cover.querySelector('.passport-cover-inside')).append(left);
     renderLeaf(left,position,'left');
     right.hidden=compact.matches;
     if(compact.matches)right.replaceChildren();
@@ -108,12 +110,6 @@ export function createPassport({icon, escape, resultLabel, categoryName, formatD
     if(reduced.matches||!cover.animate){settle();return;}
     busy=true;
     const entry=generation;
-    // A decorative copy rides the cover, then yields to flat, sharp text.
-    if(!compact.matches) {
-      const inside=left.cloneNode(true);inside.removeAttribute('id');inside.inert=true;
-      inside.querySelector('.paper-navigation')?.remove();
-      cover.querySelector('.passport-cover-inside').append(inside);
-    }
     scene.classList.add('is-open','is-animating');
     scene.setAttribute('aria-busy','true');
     const style=getComputedStyle(book);
@@ -124,13 +120,16 @@ export function createPassport({icon, escape, resultLabel, categoryName, formatD
         animate(book,[{transform:from},{transform:to}],{duration:1000,easing:'cubic-bezier(.22,.7,.2,1)'}),
         animate(cover,compact.matches?[{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(-100deg)',opacity:1,offset:.7},{transform:'rotateY(-165deg)',opacity:0}]:[{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:1000,delay:80,easing:'cubic-bezier(.3,0,.2,1)'})
       ]);
-      if(active&&entry===generation){cover.querySelector('.passport-cover-inside').replaceChildren();settle();}
+      if(active&&entry===generation)settle();
     }catch {if(active&&entry===generation){stop();settle();}}
   }
   function leave() {stop();active=false;scene.classList.remove('is-open','is-settled');accessible(false);}
   function decorativeCopy(element) {
     const clone=element.cloneNode(true);
     clone.removeAttribute('id');clone.removeAttribute('aria-label');clone.inert=true;
+    // Percentage padding would resolve against the temporary sheet's narrower
+    // box. Preserve the live page's exact text position during the turn.
+    clone.style.padding=getComputedStyle(element).padding;
     clone.querySelector('.paper-navigation')?.remove();
     return clone;
   }
